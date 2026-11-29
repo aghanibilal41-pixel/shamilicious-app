@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#741c24">
+
+<title>Shamilicious Shikarpur</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff9f0;
+  color: #39251f;
+}
+
+header {
+  background: #741c24;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+header h1 {
+  font-size: 28px;
+}
+
+header p {
+  margin-top: 8px;
+  color: #ffe3b5;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 18px;
+  background: #f5e4d0;
+}
+
+.hero h2 {
+  font-size: 27px;
+  color: #741c24;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  line-height: 1.6;
+}
+
+.section {
+  padding: 25px 18px;
+}
+
+.section h2 {
+  text-align: center;
+  color: #741c24;
+  margin-bottom: 20px;
+}
+
+.product {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+  text-align: center;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.product h3 {
+  color: #741c24;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a36b16;
+  margin: 12px;
+}
+
+button, .whatsapp {
+  background: #218c50;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.info {
+  background: #741c24;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  line-height: 1.8;
+}
+
+.order {
+  padding: 25px 18px;
+  text-align: center;
+}
+
+.order select, .order input {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+footer {
+  background: #39251f;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+  line-height: 2;
+}
+
+footer a {
+  color: #ffcf80;
+  margin: 5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Shamilicious</h1>
+  <p>SHIKARPUR | Zaiqa Jo Yaad Rahe</p>
+</header>
+
+<section class="hero">
+  <h2>Homemade Chicken Shami Kabab</h2>
+  <p>
+    100% Homemade • Fresh • Juicy<br>
+    No Preservatives<br><br>
+    Taste the love in every bite!
+  </p>
+</section>
+
+<section class="section">
+  <h2>Our Special Menu</h2>
+
+  <div class="product">
+    <h3>Frozen Chicken Shami Kabab</h3>
+    <p>Pack of 6 Pieces</p>
+    <div class="price">Rs. 350</div>
+    <button onclick="selectPack('6 Pieces',350)">
+      Order Now
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>Frozen Chicken Shami Kabab</h3>
+    <p>Pack of 12 Pieces</p>
+    <div class="price">Rs. 700</div>
+    <button onclick="selectPack('12 Pieces',700)">
+      Order Now
+    </button>
+  </div>
+</section>
+
+<section class="info">
+  <h2>Free Home Delivery</h2>
+  <p>Shikarpur & Khanpur</p>
+  <p>Fried option available</p>
+  <p>Frying Charges: Rs. 100</p>
+</section>
+
+<section class="order" id="order">
+  <h2>Place Your Order</h2>
+
+  <input id="customer" placeholder="Your Name">
+
+  <input id="phone" placeholder="Your Phone Number" type="tel">
+
+  <select id="pack">
+    <option value="6 Pieces|350">6 Pieces - Rs. 350</option>
+    <option value="12 Pieces|700">12 Pieces - Rs. 700</option>
+  </select>
+
+  <input id="quantity" type="number" min="1" value="1" placeholder="Quantity">
+
+  <select id="fried">
+    <option value="No">Frozen (No frying)</option>
+    <option value="Yes">Fried (+ Rs. 100)</option>
+  </select>
+
+  <input id="address" placeholder="Delivery Address">
+
+  <button onclick="sendOrder()">
+    Order Through WhatsApp
+  </button>
+</section>
+
+<footer>
+  <h2>Shamilicious Shikarpur</h2>
+  <p>Zaiqa Jo Yaad Rahe</p>
+  <p>Contact: 03140246331</p>
+
+  <p>
+    <a href="https://www.facebook.com/share/1G9f1s9pwT/">Facebook</a>
+    <a href="https://www.instagram.com/shamilicious_shik?jplx=eW42d3QxOHNibnpv">Instagram</a>
+    <a href="https://www.tiktok.com/@shamilicious.shik?_r=1&_t=ZS-9BcCipIwT2e">TikTok</a>
+  </p>
+
+  <p>© 2026 Shamilicious Shikarpur</p>
+</footer>
+
+<script>
+function selectPack(name, price) {
+  document.getElementById("pack").value = name + "|" + price;
+  document.getElementById("order").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function sendOrder() {
+  let name = document.getElementById("customer").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let address = document.getElementById("address").value.trim();
+  let pack = document.getElementById("pack").value.split("|");
+  let qty = parseInt(document.getElementById("quantity").value);
+  let fried = document.getElementById("fried").value;
+
+  if (!name || !phone || !address || !Number.isInteger(qty) || qty < 1) {
+    alert("Please enter your name, phone, address and valid quantity.");
+    return;
+  }
+
+  let total = Number(pack[1]) * qty;
+  if (fried === "Yes") total += 100;
+
+  let message =
+    "Assalam-o-Alaikum Shamilicious!%0A%0A" +
+    "New Order%0A" +
+    "Name: " + encodeURIComponent(name) + "%0A" +
+    "Phone: " + encodeURIComponent(phone) + "%0A" +
+    "Pack: " + encodeURIComponent(pack[0]) + "%0A" +
+    "Quantity: " + qty + "%0A" +
+    "Preparation: " + fried + "%0A" +
+    "Address: " + encodeURIComponent(address) + "%0A" +
+    "Total: Rs. " + total;
+
+  window.open("https://wa.me/923140246331?text=" + message, "_blank");
+}
+</script>
+
+</body>
+</html>
